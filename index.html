@@ -26,6 +26,19 @@ footer{background:#111827;color:#cbd5e1;padding:30px max(5%,calc((100% - 1180px)
 @media(max-width:760px){header{padding:12px;gap:10px;flex-wrap:wrap}.logo{font-size:20px}.search{order:3;flex-basis:100%}.hero{grid-template-columns:1fr}.hero-art{min-height:190px}.orb{width:190px}.orb span{font-size:75px}.categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,1fr);gap:10px}.photo{height:130px}.trust{grid-template-columns:1fr}.banner{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function () {
+  if (window.CHARO_SUPABASE_CLIENT) return;
+
+  const url = "https://fjeecmpbnykpiwfzxidp.supabase.co/rest/v1/";
+  const key = "sb_publishable_1nvtX5EhaoBVpAb2zgaloA_wnlMBNKL";
+
+  window.CHARO_SUPABASE_CLIENT =
+    window.supabase.createClient(url, key);
+
+  console.log("CHARO Bazar Supabase Connected!");
+})();</script>
 <body>
 <div class="top">✨ CHARO Bazar-এ স্বাগতম — আপনার পছন্দের সবকিছু এক জায়গায়</div>
 <header>
