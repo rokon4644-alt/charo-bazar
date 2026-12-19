@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHARO Bazar Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:#fff;font-family:Arial,sans-serif}
+:root{--gold:#f5c400;--panel:#171717;--muted:#aaa}
+button,input,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:8px;padding:12px 16px;font-weight:bold}
+.gold{background:var(--gold);color:#111}
+.dark{background:#292929;color:white}
+input,textarea{width:100%;padding:13px;margin:7px 0 14px;background:#101010;border:1px solid #383838;border-radius:8px;color:white}
+label{font-size:13px;color:#ddd}
+.login{max-width:390px;margin:70px auto;padding:25px;background:var(--panel);border:1px solid #403500;border-radius:16px}
+h1,h2{margin-top:0}
+.brand{color:var(--gold);text-align:center;font-size:25px;font-weight:bold;margin-bottom:25px}
+#app{display:none}
+header{padding:18px 20px;border-bottom:1px solid #333;display:flex;justify-content:space-between;align-items:center}
+header b{color:var(--gold);font-size:20px}
+main{max-width:1100px;margin:auto;padding:22px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}
+.card{background:var(--panel);border:1px solid #292929;padding:18px;border-radius:12px}
+.card small{color:var(--muted)}
+.number{font-size:27px;color:var(--gold);font-weight:bold;margin-top:9px}
+.layout{display:grid;grid-template-columns:1fr 1.3fr;gap:16px}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid #333;font-size:13px}
+th{color:var(--gold)}
+.table-wrap{overflow-x:auto}
+.actions{display:flex;gap:6px}
+.actions button{padding:8px;font-size:12px}
+#message{color:var(--gold);font-size:13px;white-space:pre-wrap;margin:12px 0}
+@media(max-width:700px){.layout{grid-template-columns:1fr}main{padding:14px}.login{margin:35px 14px}}
+</style>
+</head>
+<body>
+
+<div id="loginBox" class="login">
+  <div class="brand">🛍️ CHARO Bazar</div>
+  <h2 style="text-align:center">Admin Login</h2>
+  <label>Email</label>
+  <input id="email" type="email" placeholder="Admin email">
+  <label>Password</label>
+  <input id="password" type="password" placeholder="Password">
+  <button class="gold" style="width:100%" onclick="login()">Login →</button>
+  <div id="loginMessage"></div>
+</div>
+
+<div id="app">
+<header>
+  <b>🛍️ CHARO Bazar</b>
+  <button class="dark" onclick="logout()">Logout</button>
+</header>
+
+<main>
+  <h1>Dashboard</h1>
+  <p style="color:#aaa">Welcome back, Admin!</p>
+
+  <div class="stats">
+    <div class="card"><small>Total Products</small><div class="number" id="total">0</div></div>
+    <div class="card"><small>Admin Status</small><div class="number">Active</div></div>
+  </div>
+
+  <div class="layout">
+    <section class="card">
+      <h2 id="formTitle">＋ Add Product</h2>
+      <form id="productForm">
+        <input type="hidden" id="productId">
+        <label>Product Name</label>
+        <input id="name" required placeholder="Product name">
+        <label>Category</label>
+        <input id="category" required placeholder="যেমন: ইলেকট্রনিক্স">
+        <label>Price (৳)</label>
+        <input id="price" type="number" min="0" required placeholder="1450">
+        <label>Stock</label>
+        <input id="stock" type="number" min="0" required placeholder="10">
+        <label>Image URL</label>
+        <input id="image" type="url" placeholder="https://example.com/image.jpg">
+        <label>Description</label>
+        <textarea id="description" rows="3" placeholder="Product details"></textarea>
+        <button class="gold" type="submit" id="saveButton">＋ Add Product</button>
+        <button class="dark" type="button" onclick="resetForm()">Cancel</button>
+      </form>
+      <div id="message"></div>
+    </section>
+
+    <section class="card">
+      <h2>Products Management</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Price</th><th>Stock</th><th>Action</th></tr></thead>
+          <tbody id="productRows"><tr><td colspan="4">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+</div>
+
+<script>
+const SUPABASE_URL = "YOUR_PROJECT_URL"https://fjeecmpbnykpiwfzxidp.supabase.co/rest/v1/";
+const SUPABASE_KEY = "YOUR_PUBLISHABLE_KEY";
+
+const db = window.supabase.createClient(sb_publishable_1nvtX5EhaoBVpAb2zgaloA_wnlMBNKL);
+
+const $ = id => document.getElementById(id);
+
+function safe(value){
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+async function login(){
+  $("loginMessage").textContent = "Checking...";
+  const {data,error} = await db.auth.signInWithPassword({
+    email:$("email").value.trim(),
+    password:$("password").value
+  });
+  if(error){
+    $("loginMessage").textContent = error.message;
+    return;
+  }
+  await checkAdmin(data.user);
+}
+
+async function checkAdmin(user){
+  const {data,error} = await db.rpc("is_admin");
+  if(error || data !== true){
+    await db.auth.signOut();
+    $("loginMessage").textContent = "Admin access denied.";
+    return;
+  }
+  $("loginBox").style.display = "none";
+  $("app").style.display = "block";
+  loadProducts();
+}
+
+async function logout(){
+  await db.auth.signOut();
+  location.reload();
+}
+
+async function loadProducts(){
+  $("productRows").innerHTML = "<tr><td colspan='4'>Loading...</td></tr>";
+  const {data,error} = await db.from("products").select("*").order("id",{ascending:false});
+  if(error){
+    $("productRows").innerHTML = "<tr><td colspan='4'>"+safe(error.message)+"</td></tr>";
+    return;
+  }
+  $("total").textContent = data.length;
+  if(!data.length){
+    $("productRows").innerHTML = "<tr><td colspan='4'>No products yet</td></tr>";
+    return;
+  }
+  $("productRows").innerHTML = data.map(p=>`
+    <tr>
+      <td>${safe(p.name)}</td>
+      <td>৳${safe(p.price)}</td>
+      <td>${safe(p.stock)}</td>
+      <td><div class="actions">
+        <button class="gold" onclick="editProduct(${Number(p.id)})">Edit</button>
+        <button class="dark" onclick="deleteProduct(${Number(p.id)})">Delete</button>
+      </div></td>
+    </tr>
+  `).join("");
+  window.productsData = data;
+}
+
+function resetForm(){
+  $("productForm").reset();
+  $("productId").value = "";
+  $("formTitle").textContent = "＋ Add Product";
+  $("saveButton").textContent = "＋ Add Product";
+}
+
+function editProduct(id){
+  const p = (window.productsData || []).find(x=>Number(x.id)===id);
+  if(!p) return;
+  $("productId").value = p.id;
+  $("name").value = p.name || "";
+  $("category").value = p.category || "";
+  $("price").value = p.price ?? "";
+  $("stock").value = p.stock ?? 0;
+  $("image").value = p.image_url || "";
+  $("description").value = p.description || "";
+  $("formTitle").textContent = "Edit Product";
+  $("saveButton").textContent = "Save Changes";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+$("productForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  $("message").textContent = "Saving...";
+  const id = $("productId").value;
+  const product = {
+    name:$("name").value.trim(),
+    category:$("category").value.trim(),
+    price:Number($("price").value),
+    stock:Number($("stock").value),
+    image_url:$("image").value.trim(),
+    description:$("description").value.trim()
+  };
+
+  const result = id
+    ? await db.from("products").update(product).eq("id",id)
+    : await db.from("products").insert(product);
+
+  if(result.error){
+    $("message").textContent = "Error: " + result.error.message;
+    return;
+  }
+  $("message").textContent = "Product saved successfully!";
+  resetForm();
+  loadProducts();
+});
+
+async function deleteProduct(id){
+  if(!confirm("Delete this product?")) return;
+  const {error} = await db.from("products").delete().eq("id",id);
+  if(error){
+    $("message").textContent = error.message;
+    return;
+  }
+  $("message").textContent = "Product deleted.";
+  loadProducts();
+}
+
+(async()=>{
+  const {data} = await db.auth.getSession();
+  if(data.session) await checkAdmin(data.session.user);
+})();
+</script>
+</body>
+</html>
