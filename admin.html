@@ -6,128 +6,229 @@
 <title>CHARO Bazar Admin</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
+:root{--gold:#f5c400;--bg:#0b0b0b;--panel:#151515;--line:#2c2c2c;--muted:#9a9a9a}
 *{box-sizing:border-box}
-body{margin:0;background:#090909;color:#fff;font-family:Arial,sans-serif}
-:root{--gold:#f5c400;--panel:#171717;--muted:#aaa}
-button,input,textarea{font:inherit}
-button{cursor:pointer;border:0;border-radius:8px;padding:12px 16px;font-weight:bold}
+body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0;border-radius:8px;padding:11px 16px;font-weight:bold}
 .gold{background:var(--gold);color:#111}
-.dark{background:#292929;color:white}
-input,textarea{width:100%;padding:13px;margin:7px 0 14px;background:#101010;border:1px solid #383838;border-radius:8px;color:white}
+.dark{background:#262626;color:#fff}
+.del{background:#d63a3a;color:#fff}
+input,textarea,select{width:100%;padding:12px;margin:6px 0 14px;background:#0f0f0f;border:1px solid #383838;border-radius:8px;color:#fff}
 label{font-size:13px;color:#ddd}
-.login{max-width:390px;margin:70px auto;padding:25px;background:var(--panel);border:1px solid #403500;border-radius:16px}
-h1,h2{margin-top:0}
-.brand{color:var(--gold);text-align:center;font-size:25px;font-weight:bold;margin-bottom:25px}
+h1,h2,h3{margin:0}
+.muted{color:var(--muted);font-size:13px}
+
+/* login */
+#loginBox{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(circle at 20% 0,#3a2f00 0,#0b0b0b 55%)}
+.login{width:100%;max-width:380px;background:var(--panel);border:1px solid #4a3d00;border-radius:16px;padding:26px;text-align:center}
+.login .logo{font-size:44px}
+.login .name{font-size:26px;font-weight:bold}
+.login .sub{color:var(--gold);margin-bottom:22px}
+.login label{display:block;text-align:left}
+.login a{display:block;margin-top:16px;color:var(--muted);font-size:13px;text-decoration:none}
+#loginMessage{color:#ff8a8a;font-size:13px;margin-top:10px}
+
+/* app shell */
 #app{display:none}
-header{padding:18px 20px;border-bottom:1px solid #333;display:flex;justify-content:space-between;align-items:center}
-header b{color:var(--gold);font-size:20px}
-main{max-width:1100px;margin:auto;padding:22px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}
-.card{background:var(--panel);border:1px solid #292929;padding:18px;border-radius:12px}
-.card small{color:var(--muted)}
-.number{font-size:27px;color:var(--gold);font-weight:bold;margin-top:9px}
-.layout{display:grid;grid-template-columns:1fr 1.3fr;gap:16px}
-table{width:100%;border-collapse:collapse;min-width:520px}
-th,td{text-align:left;padding:12px;border-bottom:1px solid #333;font-size:13px}
-th{color:var(--gold)}
+aside{position:fixed;inset:0 auto 0 0;width:220px;background:#101010;border-right:1px solid var(--line);padding:18px 12px;z-index:20;transform:translateX(-100%);transition:transform .2s}
+aside.open{transform:none}
+.brand{display:flex;align-items:center;gap:8px;color:var(--gold);font-weight:bold;font-size:18px;padding:0 8px 18px}
+.nav{display:flex;align-items:center;gap:10px;width:100%;background:none;color:#ccc;text-align:left;padding:12px;margin-bottom:4px}
+.nav.active{background:var(--gold);color:#111}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:10}
+.burger{background:none;color:#fff;font-size:22px;padding:4px 10px}
+.avatar{display:inline-flex;width:30px;height:30px;border-radius:50%;background:#7b61ff;align-items:center;justify-content:center;font-weight:bold;margin-right:8px}
+main{padding:16px;max-width:1100px;margin:auto}
+.view{display:none}
+.view.active{display:block}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px}
+.online{color:#3ddc84;font-size:13px}
+
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat .num{font-size:26px;font-weight:bold;margin-top:6px}
+.chart{width:100%;height:150px}
+.grid2{display:grid;grid-template-columns:1fr;gap:14px}
+
 .table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:middle}
+th{color:var(--gold)}
+td img{width:42px;height:42px;object-fit:cover;border-radius:8px;background:#222;display:block}
+.badge{padding:3px 9px;border-radius:5px;font-size:11px;font-weight:bold;background:#1f7a3a}
+.badge.off{background:#8a2a2a}
+.badge.pending{background:#a8741a}
+.badge.delivered{background:#1f7a3a}
+.badge.processing{background:#2a62c4}
 .actions{display:flex;gap:6px}
-.actions button{padding:8px;font-size:12px}
-#message{color:var(--gold);font-size:13px;white-space:pre-wrap;margin:12px 0}
-@media(max-width:700px){.layout{grid-template-columns:1fr}main{padding:14px}.login{margin:35px 14px}}
+.actions button{padding:7px 9px;font-size:12px}
+
+.upload{border:1px dashed #555;border-radius:10px;padding:16px;text-align:center;margin-bottom:14px;color:var(--muted);font-size:13px}
+.upload img{max-width:100%;max-height:140px;border-radius:8px;margin-top:10px;display:none}
+.upload input{margin:8px 0 0;border:0;padding:0;background:none}
+#message{color:var(--gold);font-size:13px;margin-top:12px;white-space:pre-wrap}
+
+@media(min-width:900px){
+ aside{transform:none}
+ #app{padding-left:220px}
+ .burger{display:none}
+ .stats{grid-template-columns:repeat(4,1fr)}
+ .grid2.wide{grid-template-columns:1.6fr 1fr}
+ .grid2.prod{grid-template-columns:1fr 1.6fr}
+}
 </style>
 </head>
 <body>
 
-<div id="loginBox" class="login">
-  <div class="brand">🛍️ CHARO Bazar</div>
-  <h2 style="text-align:center">Admin Login</h2>
-  <label>Email</label>
-  <input id="email" type="email" placeholder="Admin email">
-  <label>Password</label>
-  <input id="password" type="password" placeholder="Password">
-  <button class="gold" style="width:100%" onclick="login()">Login →</button>
-  <div id="loginMessage"></div>
+<div id="loginBox">
+  <div class="login">
+    <div class="logo">🛍️</div>
+    <div class="name">CHARO Bazar</div>
+    <div class="sub">Admin Panel</div>
+    <label>Email</label>
+    <input id="email" type="email" placeholder="Admin email">
+    <label>Password</label>
+    <input id="password" type="password" placeholder="Password">
+    <button class="gold" style="width:100%" onclick="login()">Login</button>
+    <div id="loginMessage"></div>
+    <a href="index.html">← Back to Website</a>
+  </div>
 </div>
 
 <div id="app">
-<header>
-  <b>🛍️ CHARO Bazar</b>
-  <button class="dark" onclick="logout()">Logout</button>
-</header>
+<aside id="side">
+  <div class="brand">🛍️ CHARO Bazar</div>
+  <button class="nav active" data-v="dashboard" onclick="show('dashboard')">🏠 Dashboard</button>
+  <button class="nav" data-v="products" onclick="show('products')">📦 Products</button>
+  <button class="nav" data-v="orders" onclick="show('orders')">🛒 Orders</button>
+  <button class="nav" data-v="customers" onclick="show('customers')">👥 Customers</button>
+  <button class="nav" data-v="settings" onclick="show('settings')">⚙️ Settings</button>
+  <button class="nav" onclick="logout()">↪ Logout</button>
+</aside>
+
+<div class="topbar">
+  <button class="burger" onclick="document.getElementById('side').classList.toggle('open')">☰</button>
+  <div><span class="avatar">A</span>Admin</div>
+</div>
 
 <main>
-  <h1>Dashboard</h1>
-  <p style="color:#aaa">Welcome back, Admin!</p>
-
-  <div class="stats">
-    <div class="card"><small>Total Products</small><div class="number" id="total">0</div></div>
-    <div class="card"><small>Admin Status</small><div class="number">Active</div></div>
-  </div>
-
-  <div class="layout">
-    <section class="card">
-      <h2 id="formTitle">＋ Add Product</h2>
-      <form id="productForm">
-        <input type="hidden" id="productId">
-        <label>Product Name</label>
-        <input id="name" required placeholder="Product name">
-        <label>Category</label>
-        <input id="category" required placeholder="যেমন: ইলেকট্রনিক্স">
-        <label>Price (৳)</label>
-        <input id="price" type="number" min="0" required placeholder="1450">
-        <label>Stock</label>
-        <input id="stock" type="number" min="0" required placeholder="10">
-        <label>Image URL</label>
-        <input id="image" type="url" placeholder="https://example.com/image.jpg">
-        <label>Description</label>
-        <textarea id="description" rows="3" placeholder="Product details"></textarea>
-        <button class="gold" type="submit" id="saveButton">＋ Add Product</button>
-        <button class="dark" type="button" onclick="resetForm()">Cancel</button>
-      </form>
-      <div id="message"></div>
-    </section>
-
-    <section class="card">
-      <h2>Products Management</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Name</th><th>Price</th><th>Stock</th><th>Action</th></tr></thead>
-          <tbody id="productRows"><tr><td colspan="4">Loading...</td></tr></tbody>
-        </table>
+  <!-- Dashboard -->
+  <section class="view active" id="v-dashboard">
+    <div class="head"><div><h1>Dashboard</h1><div class="muted">Welcome back, Admin!</div></div><div class="online">● Online</div></div>
+    <div class="stats">
+      <div class="card stat"><div class="muted">📦 Total Products</div><div class="num" id="sProducts">0</div></div>
+      <div class="card stat"><div class="muted">🛒 Total Orders</div><div class="num" id="sOrders">0</div></div>
+      <div class="card stat"><div class="muted">👥 Total Customers</div><div class="num" id="sCustomers">0</div></div>
+      <div class="card stat"><div class="muted">৳ Total Revenue</div><div class="num" id="sRevenue">৳0</div></div>
+    </div>
+    <div class="grid2 wide">
+      <div class="card">
+        <h3 style="margin-bottom:10px">Sales Overview</h3>
+        <svg class="chart" viewBox="0 0 300 120" preserveAspectRatio="none">
+          <polyline id="chartLine" fill="none" stroke="#f5c400" stroke-width="2.5" points="0,110 300,110"/>
+        </svg>
+        <div class="muted" id="chartNote">অর্ডার এলে এখানে বিক্রির গ্রাফ দেখাবে</div>
       </div>
-    </section>
-  </div>
+      <div class="card">
+        <h3 style="margin-bottom:10px">Recent Orders</h3>
+        <div id="recentOrders" class="muted">এখনো কোনো অর্ডার নেই</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section class="view" id="v-products">
+    <div class="head"><div><h1>Products Management</h1><div class="muted">Add, edit and remove store products</div></div></div>
+    <div class="grid2 prod">
+      <div class="card">
+        <h3 id="formTitle" style="margin-bottom:12px">＋ Add Product</h3>
+        <form id="productForm">
+          <input type="hidden" id="productId">
+          <div class="upload">
+            Click to upload image
+            <input type="file" id="file" accept="image/png,image/jpeg,image/webp">
+            <img id="preview" alt="">
+          </div>
+          <label>Product Name</label>
+          <input id="name" required placeholder="Wireless Headphones">
+          <label>Category</label>
+          <input id="category" required placeholder="Electronics">
+          <label>Price (৳)</label>
+          <input id="price" type="number" min="0" required placeholder="1450">
+          <label>Stock</label>
+          <input id="stock" type="number" min="0" required placeholder="10">
+          <label>Image URL (ছবি আপলোড না করলে)</label>
+          <input id="image" type="url" placeholder="https://example.com/image.jpg">
+          <label>Description</label>
+          <textarea id="description" rows="3" placeholder="Product details"></textarea>
+          <button class="gold" type="submit" id="saveButton">＋ Add Product</button>
+          <button class="dark" type="button" onclick="resetForm()">Cancel</button>
+        </form>
+        <div id="message"></div>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="productRows"><tr><td colspan="7">Loading...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Orders -->
+  <section class="view" id="v-orders">
+    <div class="head"><div><h1>Orders Management</h1><div class="muted">View and manage customer orders</div></div></div>
+    <div class="card"><div class="table-wrap">
+      <table>
+        <thead><tr><th>Customer</th><th>Total</th><th>Status</th><th>Date</th></tr></thead>
+        <tbody id="orderRows"><tr><td colspan="4">Loading...</td></tr></tbody>
+      </table>
+    </div></div>
+  </section>
+
+  <section class="view" id="v-customers">
+    <div class="head"><div><h1>Customers</h1><div class="muted">Customer list</div></div></div>
+    <div class="card muted">এই অংশটি পরের ধাপে যোগ হবে।</div>
+  </section>
+
+  <section class="view" id="v-settings">
+    <div class="head"><div><h1>Settings</h1><div class="muted">Store settings</div></div></div>
+    <div class="card muted">এই অংশটি পরের ধাপে যোগ হবে।</div>
+  </section>
 </main>
 </div>
 
 <script>
 const SUPABASE_URL = "https://fjeecmpbnykpiwfzxidp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_1nvtX5EhaoBVpAb2zgaloA_wnlMBNKL";
+const BUCKET = "product-images";
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
+let products = [];
 
-function safe(value){
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
+function safe(v){
+  return String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function show(v){
+  document.querySelectorAll(".view").forEach(e => e.classList.toggle("active", e.id === "v-" + v));
+  document.querySelectorAll(".nav[data-v]").forEach(b => b.classList.toggle("active", b.dataset.v === v));
+  $("side").classList.remove("open");
+  window.scrollTo(0,0);
 }
 
 async function login(){
   $("loginMessage").textContent = "Checking...";
-  const {data,error} = await db.auth.signInWithPassword({
-    email:$("email").value.trim(),
-    password:$("password").value
-  });
-  if(error){
-    $("loginMessage").textContent = error.message;
-    return;
-  }
-  await checkAdmin(data.user);
+  const {data,error} = await db.auth.signInWithPassword({email:$("email").value.trim(), password:$("password").value});
+  if(error){ $("loginMessage").textContent = error.message; return; }
+  await checkAdmin();
 }
 
-async function checkAdmin(user){
+async function checkAdmin(){
   const {data,error} = await db.rpc("is_admin");
   if(error || data !== true){
     await db.auth.signOut();
@@ -137,49 +238,68 @@ async function checkAdmin(user){
   $("loginBox").style.display = "none";
   $("app").style.display = "block";
   loadProducts();
+  loadOrders();
 }
 
-async function logout(){
-  await db.auth.signOut();
-  location.reload();
-}
+async function logout(){ await db.auth.signOut(); location.reload(); }
 
 async function loadProducts(){
-  $("productRows").innerHTML = "<tr><td colspan='4'>Loading...</td></tr>";
   const {data,error} = await db.from("products").select("*").order("id",{ascending:false});
-  if(error){
-    $("productRows").innerHTML = "<tr><td colspan='4'>"+safe(error.message)+"</td></tr>";
-    return;
-  }
-  $("total").textContent = data.length;
-  if(!data.length){
-    $("productRows").innerHTML = "<tr><td colspan='4'>No products yet</td></tr>";
-    return;
-  }
-  $("productRows").innerHTML = data.map(p=>`
-    <tr>
+  if(error){ $("productRows").innerHTML = "<tr><td colspan='7'>"+safe(error.message)+"</td></tr>"; return; }
+  products = data;
+  $("sProducts").textContent = data.length;
+  if(!data.length){ $("productRows").innerHTML = "<tr><td colspan='7'>No products yet</td></tr>"; return; }
+  $("productRows").innerHTML = data.map(p => {
+    const on = Number(p.stock) > 0;
+    const img = p.image_url ? `<img src="${safe(p.image_url)}" alt="">` : `<img alt="">`;
+    return `<tr>
+      <td>${img}</td>
       <td>${safe(p.name)}</td>
+      <td>${safe(p.category)}</td>
       <td>৳${safe(p.price)}</td>
       <td>${safe(p.stock)}</td>
+      <td><span class="badge ${on?"":"off"}">${on?"Active":"Out of stock"}</span></td>
       <td><div class="actions">
-        <button class="gold" onclick="editProduct(${Number(p.id)})">Edit</button>
-        <button class="dark" onclick="deleteProduct(${Number(p.id)})">Delete</button>
-      </div></td>
-    </tr>
-  `).join("");
-  window.productsData = data;
+        <button class="gold" onclick="editProduct('${safe(p.id)}')">Edit</button>
+        <button class="del" onclick="deleteProduct('${safe(p.id)}')">Delete</button>
+      </div></td></tr>`;
+  }).join("");
+}
+
+async function loadOrders(){
+  try{
+    const {data,error} = await db.from("orders").select("*").order("created_at",{ascending:false});
+    if(error) throw error;
+    $("sOrders").textContent = data.length;
+    $("sRevenue").textContent = "৳" + data.reduce((s,o)=>s+Number(o.total||0),0);
+    $("sCustomers").textContent = new Set(data.map(o=>o.customer_name)).size;
+    if(!data.length){ $("orderRows").innerHTML = "<tr><td colspan='4'>No orders yet</td></tr>"; return; }
+    $("orderRows").innerHTML = data.map(o => `<tr>
+      <td>${safe(o.customer_name)}</td><td>৳${safe(o.total)}</td>
+      <td><span class="badge ${safe(String(o.status||"pending").toLowerCase())}">${safe(o.status||"Pending")}</span></td>
+      <td>${safe(String(o.created_at||"").slice(0,10))}</td></tr>`).join("");
+    $("recentOrders").innerHTML = data.slice(0,4).map(o => `<div style="padding:8px 0;border-bottom:1px solid #2c2c2c">${safe(o.customer_name)} · ৳${safe(o.total)}</div>`).join("");
+    const pts = data.slice(0,8).reverse().map(o=>Number(o.total||0));
+    const max = Math.max(...pts,1);
+    $("chartLine").setAttribute("points", pts.map((v,i)=>`${i*(300/Math.max(pts.length-1,1))},${110-(v/max)*100}`).join(" "));
+    $("chartNote").textContent = "সর্বশেষ অর্ডারের বিক্রি";
+  }catch(e){
+    $("orderRows").innerHTML = "<tr><td colspan='4'>Orders টেবিল এখনো তৈরি হয়নি</td></tr>";
+  }
 }
 
 function resetForm(){
   $("productForm").reset();
   $("productId").value = "";
+  $("preview").style.display = "none";
   $("formTitle").textContent = "＋ Add Product";
   $("saveButton").textContent = "＋ Add Product";
 }
 
 function editProduct(id){
-  const p = (window.productsData || []).find(x=>Number(x.id)===id);
+  const p = products.find(x => String(x.id) === String(id));
   if(!p) return;
+  show("products");
   $("productId").value = p.id;
   $("name").value = p.name || "";
   $("category").value = p.category || "";
@@ -189,49 +309,58 @@ function editProduct(id){
   $("description").value = p.description || "";
   $("formTitle").textContent = "Edit Product";
   $("saveButton").textContent = "Save Changes";
-  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-$("productForm").addEventListener("submit",async e=>{
+$("file").addEventListener("change", () => {
+  const f = $("file").files[0];
+  if(!f) return;
+  $("preview").src = URL.createObjectURL(f);
+  $("preview").style.display = "block";
+});
+
+async function uploadImage(){
+  const f = $("file").files[0];
+  if(!f) return null;
+  const path = Date.now() + "-" + f.name.replace(/[^a-zA-Z0-9.]/g,"_");
+  const {error} = await db.storage.from(BUCKET).upload(path, f);
+  if(error) throw new Error("Image upload failed: " + error.message);
+  return db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+}
+
+$("productForm").addEventListener("submit", async e => {
   e.preventDefault();
   $("message").textContent = "Saving...";
-  const id = $("productId").value;
-  const product = {
-    name:$("name").value.trim(),
-    category:$("category").value.trim(),
-    price:Number($("price").value),
-    stock:Number($("stock").value),
-    image_url:$("image").value.trim(),
-    description:$("description").value.trim()
-  };
-
-  const result = id
-    ? await db.from("products").update(product).eq("id",id)
-    : await db.from("products").insert(product);
-
-  if(result.error){
-    $("message").textContent = "Error: " + result.error.message;
-    return;
+  try{
+    const uploaded = await uploadImage();
+    const id = $("productId").value;
+    const product = {
+      name:$("name").value.trim(),
+      category:$("category").value.trim(),
+      price:Number($("price").value),
+      stock:Number($("stock").value),
+      image_url: uploaded || $("image").value.trim(),
+      description:$("description").value.trim()
+    };
+    const r = id ? await db.from("products").update(product).eq("id",id) : await db.from("products").insert(product);
+    if(r.error) throw r.error;
+    $("message").textContent = "Product saved successfully!";
+    resetForm();
+    loadProducts();
+  }catch(err){
+    $("message").textContent = "Error: " + err.message;
   }
-  $("message").textContent = "Product saved successfully!";
-  resetForm();
-  loadProducts();
 });
 
 async function deleteProduct(id){
   if(!confirm("Delete this product?")) return;
   const {error} = await db.from("products").delete().eq("id",id);
-  if(error){
-    $("message").textContent = error.message;
-    return;
-  }
-  $("message").textContent = "Product deleted.";
+  $("message").textContent = error ? error.message : "Product deleted.";
   loadProducts();
 }
 
 (async()=>{
   const {data} = await db.auth.getSession();
-  if(data.session) await checkAdmin(data.session.user);
+  if(data.session) await checkAdmin();
 })();
 </script>
 </body>
