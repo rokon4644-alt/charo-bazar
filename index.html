@@ -4,54 +4,180 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CHARO Bazar | Shop Everything</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root{--ink:#111827;--muted:#64748b;--gold:#facc15;--bg:#f8fafc;--line:#e5e7eb}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--ink)}
-a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer;border:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer;border:0}
+
 .top{background:#0b1220;color:#dbeafe;text-align:center;padding:8px;font-size:12px}
 header{background:#111827;color:white;padding:16px max(5%,calc((100% - 1180px)/2));display:flex;align-items:center;gap:22px;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px #0f172a22}
-.logo{font-size:24px;font-weight:900;white-space:nowrap;color:var(--gold);letter-spacing:-1px}.search{display:flex;flex:1;background:white;border-radius:10px;overflow:hidden}.search input{border:0;outline:0;padding:13px;width:100%;min-width:0}.search button{background:var(--gold);padding:0 18px;font-weight:800}.cart{background:#273449;color:white;padding:11px 14px;border-radius:9px;white-space:nowrap}.cart b{color:var(--gold)}
+.logo{font-size:24px;font-weight:900;white-space:nowrap;color:var(--gold);letter-spacing:-1px}
+.search{display:flex;flex:1;background:white;border-radius:10px;overflow:hidden}
+.search input{border:0;outline:0;padding:13px;width:100%;min-width:0}
+.search button{background:var(--gold);padding:0 18px;font-weight:800}
+.cart{background:#273449;color:white;padding:11px 14px;border-radius:9px;white-space:nowrap}
+.cart b{color:var(--gold)}
 main{max-width:1180px;margin:auto;padding:24px 18px}
+
 .hero{background:linear-gradient(110deg,#111827 0%,#1e293b 62%,#334155 100%);border-radius:22px;padding:clamp(26px,5vw,58px);color:white;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:24px;overflow:hidden}
-.eyebrow{color:var(--gold);font-weight:800;font-size:12px;letter-spacing:2px}.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.1;margin:12px 0}.hero p{color:#cbd5e1;line-height:1.7;max-width:480px}.primary{background:var(--gold);color:#111827;padding:13px 20px;border-radius:9px;font-weight:900;margin-top:10px}
-.hero-art{min-height:230px;display:grid;place-items:center;position:relative}.orb{width:min(290px,70vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fde68a,#eab308 45%,#a16207 100%);display:grid;place-items:center;box-shadow:0 25px 60px #0006}.orb span{font-size:100px;filter:drop-shadow(0 10px 8px #0004)}.float{position:absolute;background:white;color:#111827;padding:11px 14px;border-radius:12px;font-weight:800;box-shadow:0 10px 30px #0003}.f1{top:12px;left:0}.f2{bottom:12px;right:0}
-.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 30px}.trust div{background:white;border:1px solid var(--line);border-radius:12px;padding:15px;text-align:center;font-weight:700;font-size:14px}.trust small{display:block;color:var(--muted);font-weight:400;margin-top:5px}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 0 15px}.section-head h2{margin:0;font-size:25px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
-.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.cat{background:white;border:1px solid var(--line);border-radius:14px;padding:17px 8px;text-align:center;transition:.2s}.cat:hover,.cat.active{border-color:#eab308;background:#fffbeb;transform:translateY(-2px)}.cat i{font-style:normal;font-size:27px;display:block;margin-bottom:8px}.cat span{font-size:13px;font-weight:700}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.toolbar button{background:white;border:1px solid var(--line);border-radius:20px;padding:8px 14px;color:#334155}.toolbar button.active{background:#111827;color:white}
-.products{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.product{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:.2s}.product:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0f172a12}.photo{height:165px;background:linear-gradient(135deg,#f1f5f9,#e2e8f0);display:grid;place-items:center;font-size:65px;position:relative}.tag{position:absolute;top:10px;left:10px;background:#111827;color:white;border-radius:6px;padding:5px 8px;font-size:10px;font-weight:800}.details{padding:13px}.details small{color:var(--muted)}.details h3{font-size:15px;margin:7px 0}.price{font-weight:900;font-size:18px}.old{color:#94a3b8;text-decoration:line-through;font-size:12px;margin-left:5px}.add{width:100%;background:#111827;color:white;border-radius:8px;padding:10px;margin-top:11px;font-weight:700}.add:hover{background:#374151}
-.banner{margin:30px 0;background:#fef3c7;border:1px solid #fde68a;border-radius:17px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:15px}.banner h2{margin:0 0 5px}.banner p{margin:0;color:#854d0e;font-size:14px}
-footer{background:#111827;color:#cbd5e1;padding:30px max(5%,calc((100% - 1180px)/2));margin-top:40px}.footrow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footbrand{font-size:22px;color:var(--gold);font-weight:900}.footnote{font-size:12px;color:#94a3b8;margin-top:20px;border-top:1px solid #334155;padding-top:15px}
+.eyebrow{color:var(--gold);font-weight:800;font-size:12px;letter-spacing:2px}
+.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.1;margin:12px 0}
+.hero p{color:#cbd5e1;line-height:1.7;max-width:480px}
+.primary{background:var(--gold);color:#111827;padding:13px 20px;border-radius:9px;font-weight:900;margin-top:10px}
+.hero-art{min-height:230px;display:grid;place-items:center;position:relative}
+.orb{width:min(290px,70vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fde68a,#eab308 45%,#a16207 100%);display:grid;place-items:center;box-shadow:0 25px 60px #0006}
+.orb span{font-size:100px;filter:drop-shadow(0 10px 8px #0004)}
+.float{position:absolute;background:white;color:#111827;padding:11px 14px;border-radius:12px;font-weight:800;box-shadow:0 10px 30px #0003}
+.f1{top:12px;left:0}.f2{bottom:12px;right:0}
+
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 30px}
+.trust div{background:white;border:1px solid var(--line);border-radius:12px;padding:15px;text-align:center;font-weight:700;font-size:14px}
+.trust small{display:block;color:var(--muted);font-weight:400;margin-top:5px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 0 15px}
+.section-head h2{margin:0;font-size:25px}
+.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.cat{background:white;border:1px solid var(--line);border-radius:14px;padding:17px 8px;text-align:center;transition:.2s}
+.cat:hover,.cat.active{border-color:#eab308;background:#fffbeb;transform:translateY(-2px)}
+.cat i{font-style:normal;font-size:27px;display:block;margin-bottom:8px}
+.cat span{font-size:13px;font-weight:700}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.toolbar button{background:white;border:1px solid var(--line);border-radius:20px;padding:8px 14px;color:#334155}
+.toolbar button.active{background:#111827;color:white}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.product{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:.2s}
+.product:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0f172a12}
+.photo{height:165px;background:linear-gradient(135deg,#f1f5f9,#e2e8f0);display:grid;place-items:center;font-size:65px;position:relative}
+.tag{position:absolute;top:10px;left:10px;background:#111827;color:white;border-radius:6px;padding:5px 8px;font-size:10px;font-weight:800}
+.details{padding:13px}
+.details small{color:var(--muted)}
+.details h3{font-size:15px;margin:7px 0}
+.price{font-weight:900;font-size:18px}
+.old{color:#94a3b8;text-decoration:line-through;font-size:12px;margin-left:5px}
+.add{width:100%;background:#111827;color:white;border-radius:8px;padding:10px;margin-top:11px;font-weight:700}
+.add:hover{background:#374151}
+.banner{margin:30px 0;background:#fef3c7;border:1px solid #fde68a;border-radius:17px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.banner h2{margin:0 0 5px}
+.banner p{margin:0;color:#854d0e;font-size:14px}
+footer{background:#111827;color:#cbd5e1;padding:30px max(5%,calc((100% - 1180px)/2));margin-top:40px}
+.footrow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.footbrand{font-size:22px;color:var(--gold);font-weight:900}
+.footnote{font-size:12px;color:#94a3b8;margin-top:20px;border-top:1px solid #334155;padding-top:15px}
 .empty{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted);background:white;border-radius:12px}
-@media(max-width:760px){header{padding:12px;gap:10px;flex-wrap:wrap}.logo{font-size:20px}.search{order:3;flex-basis:100%}.hero{grid-template-columns:1fr}.hero-art{min-height:190px}.orb{width:190px}.orb span{font-size:75px}.categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,1fr);gap:10px}.photo{height:130px}.trust{grid-template-columns:1fr}.banner{align-items:flex-start;flex-direction:column}}
+
+/* PREMIUM CUSTOMER ACCOUNT */
+.account-panel{
+ display:none;position:fixed;inset:0;z-index:99;
+ background:rgba(0,0,0,.88);backdrop-filter:blur(12px);
+ align-items:center;justify-content:center;padding:16px;
+}
+.account-box{
+ width:100%;max-width:430px;background:#101010;color:white;
+ border:1px solid #98752b;border-radius:22px;
+ padding:32px 28px;position:relative;
+ box-shadow:0 25px 100px #000;
+}
+.account-close{
+ position:absolute;right:17px;top:15px;
+ width:32px;height:32px;border-radius:50%;
+ background:#292929;color:#fff;font-size:17px;
+}
+.account-brand{text-align:center;margin-bottom:28px}
+.account-brand-name{font-size:30px;font-weight:900;color:#e8bd5a;letter-spacing:-1px}
+.account-brand-sub{font-size:9px;color:#888;letter-spacing:2px;margin-top:7px}
+.account-welcome{font-size:27px;font-weight:800;margin-bottom:7px}
+.account-desc{color:#888;font-size:13px;line-height:1.6;margin-bottom:23px}
+.account-tabs{display:flex;border-bottom:1px solid #333;margin-bottom:23px}
+.account-tabs button{
+ flex:1;background:none;color:#777;padding:13px 5px;
+ font-size:12px;font-weight:800;border-bottom:2px solid transparent;
+}
+.account-tabs button.active{color:#edc45f;border-color:#edc45f}
+.account-field{margin-bottom:17px}
+.account-field label{display:block;font-size:10px;color:#aaa;margin-bottom:8px;letter-spacing:1.2px;font-weight:700}
+.account-field input{
+ width:100%;height:49px;padding:0 14px;background:#1b1b1b;
+ border:1px solid #333;border-radius:9px;color:white;outline:none;
+}
+.account-field input:focus{border-color:#d7aa42}
+.account-forgot{display:block;margin-left:auto;background:none;color:#e8bd5a;font-size:12px;padding:0 0 18px}
+.account-submit{
+ width:100%;height:50px;border-radius:9px;
+ background:linear-gradient(110deg,#a77b19,#f4d477,#b88725);
+ color:#17120a;font-weight:900;letter-spacing:1px;
+}
+.account-submit:disabled{opacity:.6;cursor:not-allowed}
+.account-message{min-height:18px;text-align:center;color:#e9bd50;font-size:12px;line-height:1.5;margin-top:15px}
+.account-profile{text-align:center;padding:15px 0}
+.account-avatar{
+ width:72px;height:72px;border-radius:50%;background:#e9bd50;color:#111;
+ display:grid;place-items:center;font-size:30px;margin:0 auto 15px;
+}
+.account-profile p{color:#aaa;font-size:13px;overflow-wrap:anywhere}
+.account-logout{width:100%;margin-top:15px;padding:13px;border-radius:9px;background:#292929;color:white;font-weight:700}
+
+@media(max-width:760px){
+ header{padding:12px;gap:10px;flex-wrap:wrap}
+ .logo{font-size:20px}
+ .search{order:3;flex-basis:100%}
+ .hero{grid-template-columns:1fr}
+ .hero-art{min-height:190px}
+ .orb{width:190px}
+ .orb span{font-size:75px}
+ .categories{grid-template-columns:repeat(3,1fr)}
+ .products{grid-template-columns:repeat(2,1fr);gap:10px}
+ .photo{height:130px}
+ .trust{grid-template-columns:1fr}
+ .banner{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:450px){
+ .account-box{padding:28px 21px}
+ .account-brand-name{font-size:27px}
+}
 </style>
 </head>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-(function () {
-  if (window.CHARO_SUPABASE_CLIENT) return;
 
-  const url = "https://fjeecmpbnykpiwfzxidp.supabase.co/rest/v1/";
-  const key = "sb_publishable_1nvtX5EhaoBVpAb2zgaloA_wnlMBNKL";
-
-  window.CHARO_SUPABASE_CLIENT =
-    window.supabase.createClient(url, key);
-
-  console.log("CHARO Bazar Supabase Connected!");
-})();</script>
 <body>
+
 <div class="top">✨ CHARO Bazar-এ স্বাগতম — আপনার পছন্দের সবকিছু এক জায়গায়</div>
+
 <header>
-  <a class="logo" href="#">CHARO Bazar<span style="color:white">.</span></a>
-  <form class="search" id="searchForm"><input id="searchInput" placeholder="পণ্য খুঁজুন... যেমন: ঘড়ি, ব্যাগ, হেডফোন"><button>খুঁজুন</button></form>
-  <button class="cart" onclick="showCart()">🛒 কার্ট <b id="cartCount">0</b></button>
+ <a class="logo" href="#">CHARO Bazar<span style="color:white">.</span></a>
+ <form class="search" id="searchForm">
+  <input id="searchInput" placeholder="পণ্য খুঁজুন... যেমন: ঘড়ি, ব্যাগ, হেডফোন">
+  <button>খুঁজুন</button>
+ </form>
+ <button class="cart" onclick="showCart()">🛒 কার্ট <b id="cartCount">0</b></button>
+ <button class="cart" onclick="openAccount()">👤 Account</button>
 </header>
+
 <main>
 <section class="hero">
- <div><div class="eyebrow">YOUR EVERYDAY MARKETPLACE</div><h1>Everything You Need,<br><span style="color:#facc15">All in One Place.</span></h1><p>প্রতিদিনের প্রয়োজন থেকে পছন্দের লাইফস্টাইল পণ্য—সহজে খুঁজুন, পছন্দ করুন, আর কেনাকাটার অভিজ্ঞতা উপভোগ করুন।</p><button class="primary" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">এখনই কেনাকাটা করুন →</button></div>
- <div class="hero-art"><div class="orb"><span>🛍️</span></div><div class="float f1">⭐ দারুণ সব পছন্দ</div><div class="float f2">🛒 Smart Shopping</div></div>
+ <div>
+  <div class="eyebrow">YOUR EVERYDAY MARKETPLACE</div>
+  <h1>Everything You Need,<br><span style="color:#facc15">All in One Place.</span></h1>
+  <p>প্রতিদিনের প্রয়োজন থেকে পছন্দের লাইফস্টাইল পণ্য—সহজে খুঁজুন, পছন্দ করুন, আর কেনাকাটার অভিজ্ঞতা উপভোগ করুন।</p>
+  <button class="primary" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">এখনই কেনাকাটা করুন →</button>
+ </div>
+ <div class="hero-art">
+  <div class="orb"><span>🛍️</span></div>
+  <div class="float f1">⭐ দারুণ সব পছন্দ</div>
+  <div class="float f2">🛒 Smart Shopping</div>
+ </div>
 </section>
-<div class="trust"><div>🚚 সহজ অর্ডার<small>আপনার সুবিধামতো কেনাকাটা</small></div><div>🔒 নিরাপদ অভিজ্ঞতা<small>বিশ্বস্ত কেনাকাটার পরিবেশ</small></div><div>💬 কাস্টমার সাপোর্ট<small>প্রয়োজনে যোগাযোগ করুন</small></div></div>
+
+<div class="trust">
+ <div>🚚 সহজ অর্ডার<small>আপনার সুবিধামতো কেনাকাটা</small></div>
+ <div>🔒 নিরাপদ অভিজ্ঞতা<small>বিশ্বস্ত কেনাকাটার পরিবেশ</small></div>
+ <div>💬 কাস্টমার সাপোর্ট<small>প্রয়োজনে যোগাযোগ করুন</small></div>
+</div>
+
 <section>
  <div class="section-head"><div><h2>ক্যাটাগরি বেছে নিন</h2><p>আপনার পছন্দের বিভাগ থেকে পণ্য দেখুন</p></div></div>
  <div class="categories" id="categories">
@@ -63,14 +189,106 @@ footer{background:#111827;color:#cbd5e1;padding:30px max(5%,calc((100% - 1180px)
   <button class="cat" data-cat="লাইফস্টাইল"><i>⌚</i><span>লাইফস্টাইল</span></button>
  </div>
 </section>
+
 <section id="shop">
- <div class="section-head"><div><h2>জনপ্রিয় পণ্য</h2><p>ডেমো পণ্য — নিজের পণ্য দিয়ে সহজেই পরিবর্তন করা যাবে</p></div><div class="toolbar"><button class="active" data-sort="default">জনপ্রিয়</button><button data-sort="low">কম দাম</button><button data-sort="high">বেশি দাম</button></div></div>
+ <div class="section-head">
+  <div><h2>জনপ্রিয় পণ্য</h2><p>ডেমো পণ্য — নিজের পণ্য দিয়ে সহজেই পরিবর্তন করা যাবে</p></div>
+  <div class="toolbar">
+   <button class="active" data-sort="default">জনপ্রিয়</button>
+   <button data-sort="low">কম দাম</button>
+   <button data-sort="high">বেশি দাম</button>
+  </div>
+ </div>
  <div class="products" id="products"></div>
 </section>
-<div class="banner"><div><h2>CHARO Bazar-এ নতুন কিছু আবিষ্কার করুন</h2><p>আপনার পছন্দের পণ্য খুঁজে নেওয়া এখন আরও সহজ।</p></div><button class="primary" onclick="document.getElementById('searchInput').focus()">পণ্য খুঁজুন</button></div>
+
+<div class="banner">
+ <div><h2>CHARO Bazar-এ নতুন কিছু আবিষ্কার করুন</h2><p>আপনার পছন্দের পণ্য খুঁজে নেওয়া এখন আরও সহজ।</p></div>
+ <button class="primary" onclick="document.getElementById('searchInput').focus()">পণ্য খুঁজুন</button>
+</div>
 </main>
-<footer><div class="footrow"><div><div class="footbrand">CHARO Bazar.</div><p>Everything you need, all in one place.</p></div><div><b>যোগাযোগ</b><p>ইমেইল: hello@charobazar.com<br>ফোন: আপনার নম্বর যোগ করুন</p></div><div><b>তথ্য</b><p>আমাদের সম্পর্কে<br>ডেলিভারি ও রিটার্ন<br>গোপনীয়তা নীতি</p></div></div><div class="footnote">© 2026 CHARO Bazar. Demo homepage — অর্ডার ও পেমেন্ট এখনো সংযুক্ত নয়।</div></footer>
+
+<!-- PREMIUM ACCOUNT POPUP -->
+<div class="account-panel" id="accountPanel" onclick="if(event.target===this)closeAccount()">
+ <div class="account-box">
+
+  <button class="account-close" onclick="closeAccount()">✕</button>
+
+  <div class="account-brand">
+   <div class="account-brand-name">CHARO Bazar.</div>
+   <div class="account-brand-sub">YOUR PREMIUM SHOPPING DESTINATION</div>
+  </div>
+
+  <div id="authForms">
+   <div class="account-welcome" id="authHeading">Welcome Back!</div>
+   <div class="account-desc" id="authDescription">Sign in to continue your shopping experience.</div>
+
+   <div class="account-tabs">
+    <button type="button" id="loginTab" class="active" onclick="switchAuth('login')">LOGIN</button>
+    <button type="button" id="registerTab" onclick="switchAuth('register')">CREATE ACCOUNT</button>
+   </div>
+
+   <div id="registerFields" style="display:none">
+    <div class="account-field">
+     <label>FULL NAME</label>
+     <input id="authName" autocomplete="name" placeholder="আপনার পুরো নাম">
+    </div>
+    <div class="account-field">
+     <label>PHONE NUMBER</label>
+     <input id="authPhone" type="tel" autocomplete="tel" placeholder="01XXXXXXXXX">
+    </div>
+   </div>
+
+   <div class="account-field">
+    <label>EMAIL ADDRESS</label>
+    <input id="authEmail" type="email" autocomplete="email" placeholder="আপনার ইমেইল">
+   </div>
+
+   <div class="account-field">
+    <label>PASSWORD</label>
+    <input id="authPassword" type="password" autocomplete="current-password" placeholder="আপনার পাসওয়ার্ড">
+    <button type="button" onclick="togglePassword()" style="background:none;color:#e8bd5a;font-size:11px;padding:8px 0">SHOW / HIDE PASSWORD</button>
+   </div>
+
+   <button type="button" id="forgotButton" class="account-forgot" onclick="forgotPassword()">Forgot Password?</button>
+
+   <button type="button" id="authSubmit" class="account-submit" onclick="loginUser()">SIGN IN →</button>
+  </div>
+
+  <div id="loggedInArea" style="display:none">
+   <div class="account-profile">
+    <div class="account-avatar">👤</div>
+    <h2>My Account</h2>
+    <p id="profileInfo"></p>
+    <button class="account-logout" onclick="logoutUser()">LOG OUT</button>
+   </div>
+  </div>
+
+  <p class="account-message" id="authMessage"></p>
+ </div>
+</div>
+
+<footer>
+ <div class="footrow">
+  <div><div class="footbrand">CHARO Bazar.</div><p>Everything you need, all in one place.</p></div>
+  <div><b>যোগাযোগ</b><p>ইমেইল: hello@charobazar.com<br>ফোন: আপনার নম্বর যোগ করুন</p></div>
+  <div><b>তথ্য</b><p>আমাদের সম্পর্কে<br>ডেলিভারি ও রিটার্ন<br>গোপনীয়তা নীতি</p></div>
+ </div>
+ <div class="footnote">© 2026 CHARO Bazar. Customer login is being prepared.</div>
+</footer>
+
 <script>
+/* SUPABASE CONNECTION */
+const SUPABASE_URL = "https://fjeecmpbnykpiwfzxidp.supabase.co";
+const SUPABASE_KEY = "sb_publishable_1nvtX5EhaoBVpAb2zgaloA_wnlMBNKL";
+
+const CHARO_SUPABASE_CLIENT = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
+const auth = CHARO_SUPABASE_CLIENT.auth;
+
+/* PRODUCT DEMO */
 const items=[
  {id:1,name:"Wireless Headphones",cat:"ইলেকট্রনিক্স",price:1450,old:1850,emoji:"🎧",tag:"POPULAR"},
  {id:2,name:"Classic Wrist Watch",cat:"লাইফস্টাইল",price:990,old:1250,emoji:"⌚",tag:"NEW"},
@@ -81,19 +299,237 @@ const items=[
  {id:7,name:"Coffee Mug Set",cat:"হোম",price:520,old:650,emoji:"☕",tag:""},
  {id:8,name:"Bluetooth Speaker",cat:"ইলেকট্রনিক্স",price:1150,old:1390,emoji:"🔊",tag:"NEW"}
 ];
+
 let cart=[],category="সব",query="",sort="default";
 const money=n=>"৳"+n.toLocaleString("en-US");
+
 function render(){
- let list=items.filter(x=>(category==="সব"||x.cat===category)&&(x.name.toLowerCase().includes(query.toLowerCase())||x.cat.includes(query)));
- if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);
- document.getElementById("products").innerHTML=list.length?list.map(x=>`<article class="product"><div class="photo">${x.tag?`<span class="tag">${x.tag}</span>`:""}${x.emoji}</div><div class="details"><small>${x.cat}</small><h3>${x.name}</h3><div><span class="price">${money(x.price)}</span> <span class="old">${money(x.old)}</span></div><button class="add" onclick="addCart(${x.id})">+ কার্টে যোগ করুন</button></div></article>`).join(""):'<div class="empty">কোনো পণ্য পাওয়া যায়নি। অন্য কিছু লিখে খুঁজুন।</div>';
+ let list=items.filter(x=>
+  (category==="সব"||x.cat===category)&&
+  (x.name.toLowerCase().includes(query.toLowerCase())||x.cat.includes(query))
+ );
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);
+ if(sort==="high")list.sort((a,b)=>b.price-a.price);
+
+ document.getElementById("products").innerHTML=list.length?
+ list.map(x=>`<article class="product">
+  <div class="photo">${x.tag?`<span class="tag">${x.tag}</span>`:""}${x.emoji}</div>
+  <div class="details">
+   <small>${x.cat}</small><h3>${x.name}</h3>
+   <div><span class="price">${money(x.price)}</span> <span class="old">${money(x.old)}</span></div>
+   <button class="add" onclick="addCart(${x.id})">+ কার্টে যোগ করুন</button>
+  </div>
+ </article>`).join("")
+ :'<div class="empty">কোনো পণ্য পাওয়া যায়নি। অন্য কিছু লিখে খুঁজুন।</div>';
+
  document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
 }
-function addCart(id){let p=cart.find(x=>x.id===id);p?p.qty++:cart.push({id,qty:1});render();alert("পণ্যটি আপনার কার্টে যোগ হয়েছে!");}
-function showCart(){if(!cart.length){alert("আপনার কার্ট এখনো খালি।");return}let lines=cart.map(c=>{let p=items.find(x=>x.id===c.id);return `${p.name} × ${c.qty} = ${money(p.price*c.qty)}`});let total=cart.reduce((s,c)=>s+items.find(x=>x.id===c.id).price*c.qty,0);alert("আপনার কার্ট:\\n\\n"+lines.join("\\n")+"\\n\\nমোট: "+money(total)+"\\n\\nএটি ডেমো কার্ট; অর্ডার নেওয়া চালু হয়নি।");}
-document.getElementById("categories").addEventListener("click",e=>{let b=e.target.closest("[data-cat]");if(!b)return;category=b.dataset.cat;document.querySelectorAll(".cat").forEach(x=>x.classList.toggle("active",x===b));render();});
-document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();query=document.getElementById("searchInput").value.trim();render();document.getElementById("shop").scrollIntoView({behavior:"smooth"});});
-document.querySelectorAll("[data-sort]").forEach(b=>b.addEventListener("click",()=>{sort=b.dataset.sort;document.querySelectorAll("[data-sort]").forEach(x=>x.classList.toggle("active",x===b));render();}));
+
+function addCart(id){
+ let p=cart.find(x=>x.id===id);
+ p?p.qty++:cart.push({id,qty:1});
+ render();
+ alert("পণ্যটি আপনার কার্টে যোগ হয়েছে!");
+}
+
+function showCart(){
+ if(!cart.length){alert("আপনার কার্ট এখনো খালি।");return}
+ let lines=cart.map(c=>{
+  let p=items.find(x=>x.id===c.id);
+  return `${p.name} × ${c.qty} = ${money(p.price*c.qty)}`;
+ });
+ let total=cart.reduce((s,c)=>s+items.find(x=>x.id===c.id).price*c.qty,0);
+ alert("আপনার কার্ট:\n\n"+lines.join("\n")+"\n\nমোট: "+money(total)+"\n\nএটি ডেমো কার্ট; অর্ডার নেওয়া চালু হয়নি।");
+}
+
+document.getElementById("categories").addEventListener("click",e=>{
+ let b=e.target.closest("[data-cat]");
+ if(!b)return;
+ category=b.dataset.cat;
+ document.querySelectorAll(".cat").forEach(x=>x.classList.toggle("active",x===b));
+ render();
+});
+
+document.getElementById("searchForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ query=document.getElementById("searchInput").value.trim();
+ render();
+ document.getElementById("shop").scrollIntoView({behavior:"smooth"});
+});
+
+document.querySelectorAll("[data-sort]").forEach(b=>
+ b.addEventListener("click",()=>{
+  sort=b.dataset.sort;
+  document.querySelectorAll("[data-sort]").forEach(x=>x.classList.toggle("active",x===b));
+  render();
+ })
+);
+
+/* CUSTOMER ACCOUNT */
+let authMode="login";
+
+function authMsg(message){
+ document.getElementById("authMessage").textContent=message;
+}
+
+function openAccount(){
+ document.getElementById("accountPanel").style.display="flex";
+ authMsg("");
+ updateAccount();
+}
+
+function closeAccount(){
+ document.getElementById("accountPanel").style.display="none";
+}
+
+function switchAuth(mode){
+ authMode=mode;
+
+ document.getElementById("loginTab").classList.toggle("active",mode==="login");
+ document.getElementById("registerTab").classList.toggle("active",mode==="register");
+
+ document.getElementById("registerFields").style.display=
+  mode==="register"?"block":"none";
+
+ document.getElementById("forgotButton").style.display=
+  mode==="login"?"block":"none";
+
+ document.getElementById("authHeading").textContent=
+  mode==="login"?"Welcome Back!":"Create Your Account";
+
+ document.getElementById("authDescription").textContent=
+  mode==="login"
+  ?"Sign in to continue your shopping experience."
+  :"Join CHARO Bazar and discover something special.";
+
+ document.getElementById("authSubmit").textContent=
+  mode==="login"?"SIGN IN →":"CREATE ACCOUNT →";
+
+ document.getElementById("authSubmit").onclick=
+  mode==="login"?loginUser:registerUser;
+
+ document.getElementById("authPassword").value="";
+ authMsg("");
+}
+
+function togglePassword(){
+ const field=document.getElementById("authPassword");
+ field.type=field.type==="password"?"text":"password";
+}
+
+function renderAccount(user){
+ const logged=!!user;
+ document.getElementById("authForms").style.display=logged?"none":"block";
+ document.getElementById("loggedInArea").style.display=logged?"block":"none";
+
+ if(user){
+  const name=user.user_metadata?.full_name||"Customer";
+  document.getElementById("profileInfo").textContent=
+   name+" | "+(user.email||"");
+ }
+}
+
+async function updateAccount(){
+ const {data,error}=await auth.getSession();
+ if(error){authMsg(error.message);return}
+ renderAccount(data.session?.user||null);
+}
+
+async function registerUser(){
+ const name=document.getElementById("authName").value.trim();
+ const phone=document.getElementById("authPhone").value.trim();
+ const email=document.getElementById("authEmail").value.trim();
+ const password=document.getElementById("authPassword").value;
+
+ if(!name||!phone||!email||!password){
+  authMsg("সব তথ্য পূরণ করুন।");
+  return;
+ }
+ if(password.length<6){
+  authMsg("Password কমপক্ষে ৬ অক্ষরের হতে হবে।");
+  return;
+ }
+
+ const btn=document.getElementById("authSubmit");
+ btn.disabled=true;
+ btn.textContent="CREATING ACCOUNT...";
+
+ const {data,error}=await auth.signUp({
+  email,
+  password,
+  options:{
+   data:{full_name:name,phone:phone},
+   emailRedirectTo:"https://rokon4644-alt.github.io/charo-bazar/"
+  }
+ });
+
+ btn.disabled=false;
+ btn.textContent="CREATE ACCOUNT →";
+
+ if(error){authMsg(error.message);return}
+
+ if(data.session){
+  renderAccount(data.session.user);
+  authMsg("Account তৈরি হয়েছে!");
+ }else{
+  authMsg("Registration সফল! Email confirmation link চেক করুন।");
+ }
+}
+
+async function loginUser(){
+ const email=document.getElementById("authEmail").value.trim();
+ const password=document.getElementById("authPassword").value;
+
+ if(!email||!password){
+  authMsg("Email ও Password লিখুন।");
+  return;
+ }
+
+ const btn=document.getElementById("authSubmit");
+ btn.disabled=true;
+ btn.textContent="SIGNING IN...";
+
+ const {data,error}=await auth.signInWithPassword({email,password});
+
+ btn.disabled=false;
+ btn.textContent="SIGN IN →";
+
+ if(error){authMsg(error.message);return}
+
+ renderAccount(data.user);
+ authMsg("Login সফল হয়েছে!");
+}
+
+async function forgotPassword(){
+ const email=document.getElementById("authEmail").value.trim();
+
+ if(!email){
+  authMsg("আগে Email Address লিখুন।");
+  return;
+ }
+
+ const {error}=await auth.resetPasswordForEmail(email,{
+  redirectTo:"https://rokon4644-alt.github.io/charo-bazar/"
+ });
+
+ authMsg(error?error.message:"Password reset link পাঠানো হয়েছে। Email চেক করুন।");
+}
+
+async function logoutUser(){
+ const {error}=await auth.signOut();
+
+ if(error){authMsg(error.message);return}
+
+ renderAccount(null);
+ authMsg("Logout সফল হয়েছে।");
+}
+
+auth.onAuthStateChange((_event,session)=>{
+ renderAccount(session?.user||null);
+});
+
+updateAccount();
 render();
 </script>
-</body></html>
+</body>
+</html>
