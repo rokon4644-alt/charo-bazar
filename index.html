@@ -19,6 +19,33 @@ main{max-width:1200px;margin:auto;padding:22px 18px 50px}.hero{position:relative
 .promo{margin:32px 0;background:linear-gradient(110deg,#211936,#14202c);border:1px solid #393052;border-radius:18px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:15px}.promo h2{margin:0 0 6px}.promo p{margin:0;color:var(--muted);font-size:13px}
 footer{border-top:1px solid var(--line);background:#080a10;padding:32px 18px;color:#aab3c8}.foot{max-width:1200px;margin:auto;display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}.footbrand{font-size:23px;color:white;font-weight:950}.footbrand span{color:var(--cyan)}.footnote{max-width:1200px;margin:22px auto 0;border-top:1px solid var(--line);padding-top:15px;font-size:11px;color:#778198}
 .overlay{display:none;position:fixed;inset:0;z-index:100;background:#03050bd9;backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:14px}.overlay.show{display:flex}.modal{width:min(100%,520px);max-height:90vh;overflow:auto;background:#111522;border:1px solid #35304d;border-radius:20px;padding:24px;box-shadow:0 25px 90px #000b;position:relative}.modal.wide{width:min(100%,760px)}.close{position:absolute;right:13px;top:13px;background:#252b3c;color:#fff;width:33px;height:33px;border-radius:50%;font-size:17px}.modal-brand{text-align:center;font-weight:950;font-size:23px;margin:5px 0 20px}.modal-brand span{background:var(--grad);background-clip:text;color:transparent}.modal h2{margin:0 35px 8px 0;font-size:23px}.muted{color:var(--muted);font-size:13px;line-height:1.6}.tabs{display:flex;gap:7px;margin:17px 0}.tabs button{flex:1;padding:10px;background:#1a2030;color:#9fa9bf;border-radius:9px;font-weight:800}.tabs button.active{background:#30234b;color:#fff;border:1px solid #8f5bda}.field{margin:12px 0}.field label{display:block;color:#aeb8ce;font-size:11px;font-weight:800;letter-spacing:.7px;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;background:#0b0f19;color:white;border:1px solid #30384d;border-radius:10px;padding:12px;outline:none}.field textarea{min-height:80px;resize:vertical}.field input:focus,.field textarea:focus{border-color:var(--purple)}.full{width:100%}.secondary{background:#20273a;color:#edf0fa;border:1px solid #343d56;border-radius:10px;padding:11px 14px;font-weight:800}.msg{min-height:18px;color:var(--cyan);font-size:12px;text-align:center;margin-top:12px;line-height:1.5}.profile{text-align:center;padding:15px}.avatar{width:65px;height:65px;margin:auto auto 12px;border-radius:50%;display:grid;place-items:center;background:var(--grad);font-size:27px;color:#080a11}.profile p{color:var(--muted);overflow-wrap:anywhere}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.cart-item,.order-card{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.cart-thumb{width:58px;height:58px;border-radius:10px;background:#252b3e;display:grid;place-items:center;overflow:hidden;flex:none;font-size:25px}.cart-thumb img{width:100%;height:100%;object-fit:cover}.cart-info{flex:1;min-width:0}.cart-info b{display:block;font-size:13px}.cart-info small{color:var(--muted)}.qty{display:flex;align-items:center;gap:8px}.qty button{background:#293149;color:#fff;width:27px;height:27px;border-radius:7px}.remove{background:none;color:var(--danger);font-size:12px}.total{display:flex;justify-content:space-between;padding:15px 0;font-weight:900;font-size:18px}.order-status{font-size:11px;color:var(--cyan);background:#1b2c39;padding:5px 8px;border-radius:8px}.order-card{align-items:flex-start;flex-wrap:wrap}.order-card .order-main{flex:1;min-width:180px}.order-card small{color:var(--muted)}
+
+.order-tools{display:flex;justify-content:flex-end;margin:12px 0 8px}
+.order-tools button{background:#20273a;color:#edf0fa;border:1px solid #343d56;border-radius:9px;padding:9px 13px;font-weight:800}
+.order-tools button:disabled{opacity:.55;cursor:wait}
+.order-card{background:#151b2a;border:1px solid #2a3248;border-radius:13px;padding:14px;margin:12px 0}
+.order-card-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.order-card-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.order-view-btn{background:#29203e;border:1px solid #7650a8;color:#fff;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:800}
+.order-details{display:none;border-top:1px solid var(--line);margin-top:13px;padding-top:13px}
+.order-details.open{display:block}
+.order-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.order-detail-box{background:#0d1220;border:1px solid #283148;border-radius:10px;padding:11px;min-width:0}
+.order-detail-box small{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}
+.order-detail-box b{font-size:13px;overflow-wrap:anywhere}
+.order-items{width:100%;border-collapse:collapse;margin:12px 0;font-size:12px}
+.order-items th,.order-items td{padding:9px 7px;border-bottom:1px solid var(--line);text-align:left}
+.order-items th{color:var(--muted);font-weight:700}
+.order-items td:last-child,.order-items th:last-child{text-align:right}
+.order-progress{display:flex;gap:4px;margin:15px 0 8px;align-items:flex-start}
+.order-step{flex:1;min-width:0;text-align:center;position:relative;color:#7e8aa4;font-size:10px}
+.order-step:before{content:"";display:block;height:5px;background:#30384d;border-radius:5px;margin:0 0 7px}
+.order-step.done:before{background:linear-gradient(90deg,#8c45f7,#38dce8)}
+.order-step.done{color:#dce7ff}
+.order-cancelled{padding:10px;border:1px solid #733b4b;background:#321b27;color:#ff9aaa;border-radius:9px;font-size:13px;margin:12px 0}
+.order-error{color:#ff9aaa;font-size:12px;padding:10px}
+@media(max-width:600px){.order-detail-grid{grid-template-columns:1fr}.order-items{font-size:11px}.order-items th,.order-items td{padding:8px 4px}.order-step{font-size:9px}}
+
 .mobile-nav{display:none}
 @media(max-width:850px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}.nav{flex-wrap:wrap}.search{order:3;flex-basis:100%}.hero{grid-template-columns:1fr}.hero-visual{min-height:190px}.hero-orb{width:190px;font-size:75px}}
 @media(max-width:600px){main{padding:14px 12px 35px}.nav{padding:11px 12px;gap:9px}.logo{font-size:20px}.nav-actions{margin-left:auto}.nav-btn{padding:9px;font-size:12px}.hero{padding:25px 20px;border-radius:19px}.hero h1{font-size:38px}.hero-visual{min-height:165px}.hero-orb{width:160px;font-size:65px}.features{grid-template-columns:1fr;gap:8px}.feature{padding:12px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.photo{height:135px}.details{padding:10px}.details h3{font-size:13px}.price{font-size:16px}.section-head{align-items:flex-start;flex-direction:column}.promo{align-items:flex-start;flex-direction:column}.mobile-nav{position:fixed;display:flex;z-index:30;bottom:0;left:0;right:0;background:#0e121eF2;border-top:1px solid var(--line);justify-content:space-around;padding:8px 5px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(15px)}.mobile-nav button{background:none;color:#aeb8ce;font-size:11px;display:grid;gap:3px;justify-items:center}.mobile-nav button span{font-size:19px}footer{padding-bottom:90px}.modal{padding:20px 16px}.cart-item{align-items:flex-start}.row{flex-direction:column}.row>*{width:100%}}
@@ -60,7 +87,7 @@ footer{border-top:1px solid var(--line);background:#080a10;padding:32px 18px;col
 <div class="overlay" id="checkoutModal" onclick="backdropClose(event,'checkoutModal')"><div class="modal"><button class="close" onclick="closeModal('checkoutModal')">×</button><h2>Checkout</h2><p class="muted">ডেলিভারির তথ্য দিন। অর্ডার নিশ্চিত করার আগে তথ্য যাচাই করুন।</p><div class="field"><label>আপনার নাম</label><input id="checkoutName" placeholder="পুরো নাম"></div><div class="field"><label>মোবাইল নম্বর</label><input id="checkoutPhone" type="tel" placeholder="01XXXXXXXXX"></div><div class="field"><label>ডেলিভারি ঠিকানা</label><textarea id="checkoutAddress" placeholder="বাড়ি/রোড, এলাকা, জেলা"></textarea></div><div class="total"><span>অর্ডার মোট</span><span id="checkoutTotal">৳0</span></div><button class="primary full" id="placeOrderBtn" onclick="placeOrder()">CONFIRM ORDER →</button><div class="msg" id="checkoutMsg"></div></div></div>
 
 <!-- Orders -->
-<div class="overlay" id="ordersModal" onclick="backdropClose(event,'ordersModal')"><div class="modal wide"><button class="close" onclick="closeModal('ordersModal')">×</button><h2>My Orders</h2><p class="muted">আপনার অর্ডারের অবস্থা এখানে দেখতে পারবেন।</p><div id="ordersList"><div class="empty">লোড হচ্ছে...</div></div><div class="msg" id="ordersMsg"></div></div></div>
+<div class="overlay" id="ordersModal" onclick="backdropClose(event,'ordersModal')"><div class="modal wide"><button class="close" onclick="closeModal('ordersModal')">×</button><h2>My Orders</h2><p class="muted">আপনার অর্ডার, পণ্যের তালিকা ও ডেলিভারির অগ্রগতি দেখুন।</p><div class="order-tools"><button id="refreshOrdersBtn" onclick="openOrders(true)">↻ Refresh Orders</button></div><div id="ordersList"><div class="empty">লোড হচ্ছে...</div></div><div class="msg" id="ordersMsg"></div></div></div>
 
 <!-- Product details -->
 <div class="overlay" id="detailModal" onclick="backdropClose(event,'detailModal')"><div class="modal"><button class="close" onclick="closeModal('detailModal')">×</button><div id="detailContent"></div></div></div>
@@ -133,12 +160,70 @@ async function placeOrder(){
  }catch(e){message("checkoutMsg",e.message||"অর্ডার করা যায়নি। Database policy পরীক্ষা করুন।")}
  finally{btn.disabled=false;btn.textContent="CONFIRM ORDER →"}
 }
-async function openOrders(){showModal("ordersModal");const user=await currentUser();if(!user){$("ordersList").innerHTML='<div class="empty">আপনার অর্ডার দেখতে Login করুন।</div>';return}
+function orderProgress(status){
+ const steps=["Pending","Confirmed","Processing","Shipped","Delivered"];
+ const current=steps.indexOf(String(status||"Pending"));
+ if(String(status).toLowerCase()==="cancelled")return '<div class="order-cancelled">✕ এই অর্ডারটি বাতিল করা হয়েছে।</div>';
+ const safeIndex=current<0?0:current;
+ return '<div class="order-progress">'+steps.map((step,i)=>`<div class="order-step ${i<=safeIndex?'done':''}"><span>${step}</span></div>`).join("")+'</div>';
+}
+async function openOrders(refresh=false){
+ showModal("ordersModal");
+ const user=await currentUser();
+ if(!user){$("ordersList").innerHTML='<div class="empty">আপনার অর্ডার দেখতে Login করুন।</div>';return}
+ const refreshBtn=$("refreshOrdersBtn");
+ if(refreshBtn){refreshBtn.disabled=true;refreshBtn.textContent="লোড হচ্ছে..."}
  $("ordersList").innerHTML='<div class="empty">অর্ডার লোড হচ্ছে...</div>';
- const {data,error}=await supabaseClient.from("orders").select("id,customer_name,total_amount,status,created_at").eq("user_id",user.id).order("created_at",{ascending:false});
+ const {data,error}=await supabaseClient.from("orders")
+  .select("id,customer_name,phone,address,total_amount,status,created_at")
+  .eq("user_id",user.id).order("created_at",{ascending:false});
+ if(refreshBtn){refreshBtn.disabled=false;refreshBtn.textContent="↻ Refresh Orders"}
  if(error){$("ordersList").innerHTML=`<div class="empty">অর্ডার লোড করা যায়নি: ${safe(error.message)}</div>`;return}
  if(!data?.length){$("ordersList").innerHTML='<div class="empty">এখনো কোনো অর্ডার করেননি।</div>';return}
- $("ordersList").innerHTML=data.map(o=>`<div class="order-card"><div class="order-main"><b>Order #${o.id}</b><br><small>${new Date(o.created_at).toLocaleString("bn-BD")}</small><br><small>${safe(o.customer_name)}</small></div><div><b>${money(o.total_amount)}</b><br><span class="order-status">${safe(o.status)}</span></div></div>`).join("");
+ $("ordersList").innerHTML=data.map(o=>{
+  const date=o.created_at?new Date(o.created_at).toLocaleString("bn-BD"):"—";
+  return `<article class="order-card" id="customer-order-${safe(o.id)}">
+   <div class="order-card-head">
+    <div class="order-main"><b>Order #${safe(o.id)}</b><br><small>${safe(date)}</small><br><small>${safe(o.customer_name)}</small></div>
+    <div><b>${money(o.total_amount)}</b><br><span class="order-status">${safe(o.status||"Pending")}</span></div>
+   </div>
+   ${orderProgress(o.status)}
+   <div class="order-card-actions"><button class="order-view-btn" onclick="viewCustomerOrder('${safe(o.id)}')">▾ View Details</button></div>
+   <div class="order-details" id="order-details-${safe(o.id)}"><div class="muted">বিস্তারিত লোড করতে View Details চাপুন।</div></div>
+  </article>`;
+ }).join("");
+ message("ordersMsg",refresh?"অর্ডার তালিকা আপডেট হয়েছে।":"");
+}
+async function viewCustomerOrder(orderId){
+ const user=await currentUser();
+ if(!user){message("ordersMsg","আপনার Login session শেষ হয়েছে। আবার Login করুন।");return}
+ const panel=$("order-details-"+orderId);
+ if(!panel)return;
+ if(panel.classList.contains("open")){panel.classList.remove("open");return}
+ panel.classList.add("open");
+ panel.innerHTML='<div class="muted">অর্ডারের বিস্তারিত লোড হচ্ছে...</div>';
+ const {data:order,error:orderError}=await supabaseClient.from("orders")
+  .select("id,customer_name,phone,address,total_amount,status,created_at")
+  .eq("id",orderId).eq("user_id",user.id).single();
+ if(orderError||!order){panel.innerHTML=`<div class="order-error">অর্ডারের তথ্য পাওয়া যায়নি: ${safe(orderError?.message||"Unknown error")}</div>`;return}
+ const {data:items,error:itemError}=await supabaseClient.from("order_items")
+  .select("product_name,unit_price,quantity").eq("order_id",orderId);
+ if(itemError){panel.innerHTML=`<div class="order-error">পণ্যের তালিকা লোড করা যায়নি: ${safe(itemError.message)}</div>`;return}
+ const itemRows=items||[];
+ const itemHtml=itemRows.length?`<div style="overflow-x:auto"><table class="order-items"><thead><tr><th>পণ্য</th><th>দাম</th><th>পরিমাণ</th><th>মোট</th></tr></thead><tbody>${itemRows.map(item=>`<tr><td>${safe(item.product_name)}</td><td>${money(item.unit_price)}</td><td>${safe(item.quantity)}</td><td>${money(Number(item.unit_price)*Number(item.quantity))}</td></tr>`).join("")}</tbody></table></div>`:'<div class="muted">এই অর্ডারের পণ্যের তালিকা পাওয়া যায়নি।</div>';
+ const date=order.created_at?new Date(order.created_at).toLocaleString("bn-BD"):"—";
+ panel.innerHTML=`
+  <h3 style="margin:0 0 10px;font-size:15px">অর্ডারের বিস্তারিত</h3>
+  <div class="order-detail-grid">
+   <div class="order-detail-box"><small>Customer Name</small><b>${safe(order.customer_name)}</b></div>
+   <div class="order-detail-box"><small>Phone Number</small><b>${safe(order.phone)}</b></div>
+   <div class="order-detail-box" style="grid-column:1/-1"><small>Delivery Address</small><b>${safe(order.address)}</b></div>
+   <div class="order-detail-box"><small>Order Date</small><b>${safe(date)}</b></div>
+   <div class="order-detail-box"><small>Order Status</small><b>${safe(order.status||"Pending")}</b></div>
+  </div>
+  <h3 style="font-size:14px;margin:15px 0 5px">পণ্যের তালিকা</h3>
+  ${itemHtml}
+  <div class="total"><span>সর্বমোট</span><span>${money(order.total_amount)}</span></div>`;
 }
 function openAccount(){showModal("accountModal");updateAccount()}
 function switchAuth(mode){authMode=mode;$("loginTab").classList.toggle("active",mode==="login");$("registerTab").classList.toggle("active",mode==="register");$("registerFields").style.display=mode==="register"?"block":"none";$("forgotBtn").style.display=mode==="login"?"inline-block":"none";$("authHeading").textContent=mode==="login"?"Welcome back":"Create your account";$("authDesc").textContent=mode==="login"?"Sign in to continue shopping.":"Join CHARO Bazar today."; $("authSubmit").textContent=mode==="login"?"SIGN IN →":"CREATE ACCOUNT →";$("authSubmit").onclick=mode==="login"?loginUser:registerUser;message("authMsg","")}
